@@ -1,0 +1,179 @@
+/* Shared styles for /shop and /products/[handle] — same tokens as the landing page. */
+.store {
+  min-height: 100vh;
+  background: var(--c-paper);
+  padding-bottom: 140px;
+}
+
+.storeHeader,
+.storeHeaderSlim {
+  background: var(--c-ink);
+  color: var(--c-white);
+  padding: 32px clamp(20px, 5.2vw, 100px) 56px;
+}
+
+.storeHeaderSlim {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 32px;
+}
+
+.brand {
+  display: inline-block;
+}
+
+.back {
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.eyebrow {
+  margin-top: 40px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--c-muted-dark);
+}
+
+.heading {
+  margin-top: 14px;
+  font-size: clamp(38px, 4.4vw, 84px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 32px 20px;
+  padding: 56px clamp(20px, 5.2vw, 100px) 0;
+}
+
+.card {
+  display: grid;
+  gap: 14px;
+}
+
+.cardImage {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #ebebe7;
+}
+
+.cardImage img {
+  object-fit: contain;
+  transition: transform 0.9s var(--ease-out);
+}
+
+.card:hover .cardImage img {
+  transform: scale(1.04);
+}
+
+.badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--c-ink);
+  color: var(--c-white);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.cardMeta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 15px;
+}
+
+.cardMeta h2 {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.cardMeta s {
+  margin-left: 8px;
+  color: var(--c-muted);
+}
+
+.product {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 80px);
+  padding: 48px clamp(20px, 5.2vw, 100px) 0;
+}
+
+.gallery {
+  display: grid;
+  gap: 16px;
+}
+
+.galleryItem {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background: #ebebe7;
+  overflow: hidden;
+}
+
+.galleryItem img {
+  object-fit: contain;
+}
+
+.details {
+  position: sticky;
+  top: 40px;
+  align-self: start;
+  display: grid;
+  gap: 28px;
+}
+
+.details .eyebrow {
+  margin-top: 0;
+  color: var(--c-muted);
+}
+
+.productTitle {
+  margin-top: -16px;
+  font-size: clamp(32px, 3.2vw, 58px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+  text-transform: uppercase;
+}
+
+.description {
+  font-size: 16px;
+  line-height: 1.6;
+  font-weight: 300;
+  color: #3c3c3c;
+}
+
+.perks {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 900px) {
+  .product {
+    grid-template-columns: 1fr;
+  }
+
+  .details {
+    position: static;
+  }
+}

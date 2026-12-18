@@ -1,0 +1,279 @@
+/*
+ * Figma: contact 1920 × 758 (white, dark panel from x=1160), "BC" band 331 (black),
+ * footer 248 (#F5F5F2). The model image crosses all three, so they share one wrapper.
+ */
+.wrap {
+  position: relative;
+  height: calc(1337 * var(--u));
+  background: var(--c-paper);
+  overflow: hidden;
+}
+
+.contact {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: calc(758 * var(--u));
+  background: var(--c-white);
+}
+
+.panel {
+  position: absolute;
+  left: calc(1160 * var(--u));
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background: var(--c-panel);
+}
+
+.copy {
+  position: absolute;
+  left: calc(155 * var(--u));
+  top: calc(156 * var(--u));
+  width: calc(900 * var(--u));
+}
+
+.eyebrow {
+  font-size: max(calc(14 * var(--u)), 10px);
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #777;
+}
+
+.eyebrow span {
+  margin: 0 0.8em;
+}
+
+.message {
+  margin-top: calc(38 * var(--u));
+  font-family: var(--font-condensed);
+  font-stretch: 62%;
+  font-variation-settings: "wdth" 62;
+  font-weight: 600;
+  font-size: calc(56 * var(--u));
+  line-height: calc(60 * var(--u));
+  letter-spacing: 0.005em;
+  color: var(--c-ink);
+}
+
+.messageLine:first-child {
+  padding-left: calc(105 * var(--u));
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--u));
+  margin-top: calc(38 * var(--u));
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(204 * var(--u));
+  min-width: 140px;
+  height: calc(52 * var(--u));
+  min-height: 40px;
+  border-radius: 999px;
+  background: var(--c-ink);
+  color: var(--c-white);
+  font-size: max(calc(20 * var(--u)), 14px);
+  transition: background 0.3s, color 0.3s;
+}
+
+.button:hover {
+  background: var(--c-yellow);
+  color: var(--c-ink);
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: calc(55 * var(--u));
+  height: calc(55 * var(--u));
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid var(--c-ink);
+  transition: transform 0.4s var(--ease-out), background 0.3s, color 0.3s;
+}
+
+.arrow svg {
+  width: 42%;
+  height: 42%;
+}
+
+.arrow:hover {
+  transform: rotate(45deg);
+  background: var(--c-ink);
+  color: var(--c-white);
+}
+
+.band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(758 * var(--u));
+  height: calc(331 * var(--u));
+  background: #010000;
+  overflow: hidden;
+}
+
+.bc {
+  position: absolute;
+  left: calc(390 * var(--u));
+  top: 0;
+  width: calc(530 * var(--u));
+  height: 100%;
+}
+
+.model {
+  position: absolute;
+  z-index: 2;
+  left: calc(1000 * var(--u));
+  top: calc(129 * var(--u));
+  width: calc(700 * var(--u));
+  height: calc(1060 * var(--u));
+  pointer-events: none;
+}
+
+.model img {
+  object-fit: contain;
+}
+
+.footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(1089 * var(--u));
+  bottom: 0;
+}
+
+.col {
+  list-style: none;
+  position: absolute;
+  left: calc(100 * var(--u));
+  top: calc(66 * var(--u));
+  display: grid;
+  gap: calc(12 * var(--u));
+  font-size: max(calc(21 * var(--u)), 13px);
+  line-height: calc(28 * var(--u));
+}
+
+.col2 {
+  left: calc(411 * var(--u));
+}
+
+.col3 {
+  left: calc(760 * var(--u));
+  gap: calc(18.6 * var(--u));
+}
+
+.col a {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.4s var(--ease-out);
+}
+
+.col a:hover {
+  background-size: 100% 1px;
+}
+
+.col2 li {
+  display: grid;
+}
+
+.small {
+  font-size: 0.7em;
+  color: var(--c-muted);
+}
+
+@media (max-width: 1023px) {
+  .wrap {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    background: var(--c-paper);
+  }
+
+  .contact {
+    position: relative;
+    height: auto;
+    padding: 72px 24px 56px;
+  }
+
+  .panel {
+    display: none;
+  }
+
+  .copy {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+  }
+
+  .message {
+    margin-top: 18px;
+    font-size: clamp(30px, 8.4vw, 48px);
+    line-height: 1.12;
+  }
+
+  .messageLine {
+    display: inline !important;
+  }
+
+  .messageLine > span {
+    display: inline !important;
+  }
+
+  .messageLine:first-child {
+    padding-left: 0;
+  }
+
+  .actions {
+    margin-top: 28px;
+    gap: 8px;
+  }
+
+  .model {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1400 / 2120;
+    background: var(--c-panel);
+  }
+
+  .band {
+    position: relative;
+    top: auto;
+    height: auto;
+    aspect-ratio: 1920 / 662;
+  }
+
+  .bc {
+    left: 20%;
+    width: 55%;
+  }
+
+  .footer {
+    position: relative;
+    top: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    padding: 40px 24px 120px;
+  }
+
+  .col,
+  .col2,
+  .col3 {
+    position: static;
+    gap: 10px;
+    line-height: 1.4;
+  }
+}

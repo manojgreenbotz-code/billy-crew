@@ -1,0 +1,158 @@
+/* Figma frame: 1920 × 945, background #F5F5F2 */
+.section {
+  position: relative;
+  height: calc(945 * var(--u));
+  background: var(--c-paper);
+  overflow: hidden;
+}
+
+.words {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.wordMask {
+  position: absolute;
+  top: calc(368 * var(--u));
+  height: calc(175 * var(--u));
+  overflow: hidden;
+}
+
+.billy {
+  left: calc(125 * var(--u));
+  width: calc(505 * var(--u));
+}
+
+.crew {
+  left: calc(1235 * var(--u));
+  width: calc(595 * var(--u));
+}
+
+.word {
+  position: absolute;
+  inset: 0;
+}
+
+.squiggle {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.model {
+  position: absolute;
+  z-index: 3;
+  left: calc(720 * var(--u));
+  bottom: 0;
+  width: calc(490 * var(--u));
+  height: calc(826.5 * var(--u));
+}
+
+.model img {
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+
+.tagline {
+  position: absolute;
+  z-index: 4;
+  left: calc(254 * var(--u));
+  top: calc(640 * var(--u));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-size: max(calc(33 * var(--u)), 15px);
+  line-height: calc(48 * var(--u));
+  letter-spacing: 0.2em;
+  font-weight: 400;
+  color: var(--c-ink);
+}
+
+.taglineLine {
+  position: relative;
+  display: inline-block;
+  padding: 0 0.15em 0 0.05em;
+  margin-left: -0.05em;
+}
+
+.taglineText,
+.taglineTextInverse {
+  position: relative;
+  display: inline-block;
+}
+
+.taglineText {
+  z-index: 0;
+}
+
+.taglineTextInverse {
+  z-index: 2;
+  color: var(--c-white);
+}
+
+.bar {
+  position: absolute;
+  inset: 8% 0;
+  z-index: 1;
+  background: var(--c-ink);
+}
+
+.rule {
+  position: absolute;
+  z-index: 4;
+  left: calc(251 * var(--u));
+  top: calc(814 * var(--u));
+  width: calc(321 * var(--u));
+  height: max(calc(1.5 * var(--u)), 1px);
+  background: #2a2a2a;
+  transform-origin: 0 50%;
+}
+
+@media (max-width: 1023px) {
+  /* the line is drawn for the desktop frame */
+  .squiggle {
+    display: none;
+  }
+
+  .section {
+    height: clamp(640px, 195vw, 1100px);
+  }
+
+  .wordMask {
+    top: 7%;
+    height: auto;
+    aspect-ratio: 1010 / 350;
+  }
+
+  .billy {
+    left: 5%;
+    width: 39%;
+  }
+
+  .crew {
+    left: auto;
+    right: 5%;
+    width: 46%;
+  }
+
+  .model {
+    left: 12%;
+    width: 76%;
+    height: 71%;
+  }
+
+  .tagline {
+    left: 6%;
+    top: 19%;
+    font-size: 13px;
+    line-height: 22px;
+  }
+
+  .rule {
+    display: none;
+  }
+}

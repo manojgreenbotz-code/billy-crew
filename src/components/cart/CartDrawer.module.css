@@ -1,0 +1,164 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgb(0 0 0 / 0.5);
+  backdrop-filter: blur(4px);
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 90;
+  width: min(440px, 100vw);
+  display: flex;
+  flex-direction: column;
+  background: var(--c-paper);
+  color: var(--c-ink);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 28px 20px;
+  border-bottom: 1px solid rgb(0 0 0 / 0.1);
+}
+
+.header h2 {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.close {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.empty {
+  flex: 1;
+  display: grid;
+  place-content: center;
+  gap: 20px;
+  text-align: center;
+  font-size: 18px;
+}
+
+.lines {
+  list-style: none;
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 28px;
+}
+
+.lines[aria-busy="true"] {
+  opacity: 0.6;
+}
+
+.line {
+  display: grid;
+  grid-template-columns: 84px 1fr auto;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid rgb(0 0 0 / 0.08);
+}
+
+.thumb {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background: #ebebe7;
+  overflow: hidden;
+}
+
+.thumb img {
+  object-fit: contain;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.variant {
+  font-size: 13px;
+  color: var(--c-muted);
+  font-weight: 400;
+}
+
+.qty {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.qty button:not(.remove) {
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgb(0 0 0 / 0.2);
+  border-radius: 50%;
+}
+
+.remove {
+  margin-left: auto;
+  font-size: 12px;
+  text-decoration: underline;
+  color: var(--c-muted);
+}
+
+.price {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.footer {
+  padding: 24px 28px 32px;
+  border-top: 1px solid rgb(0 0 0 / 0.1);
+  display: grid;
+  gap: 14px;
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 52px;
+  padding: 0 32px;
+  border-radius: 999px;
+  background: var(--c-ink);
+  color: var(--c-white);
+  font-size: 17px;
+}
+
+.cta:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.note,
+.error {
+  font-size: 13px;
+  text-align: center;
+  color: var(--c-muted);
+}
+
+.error {
+  color: #b00020;
+}

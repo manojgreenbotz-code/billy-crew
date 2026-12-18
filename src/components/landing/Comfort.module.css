@@ -1,0 +1,156 @@
+/* Figma frame: 1920 × 714, background #FFFFFF. The model's head overlaps the section above. */
+.section {
+  position: relative;
+  z-index: 2;
+  height: calc(714 * var(--u));
+  background: var(--c-white);
+}
+
+.copy {
+  position: absolute;
+  z-index: 3;
+  left: calc(100 * var(--u));
+  top: calc(205 * var(--u));
+  width: calc(600 * var(--u));
+}
+
+.eyebrow {
+  font-size: max(calc(14 * var(--u)), 10px);
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #6e6e6e;
+}
+
+.eyebrow span {
+  margin: 0 0.8em;
+}
+
+.title {
+  margin-top: calc(42 * var(--u));
+  font-size: calc(59 * var(--u));
+  line-height: 1.08;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+}
+
+.body {
+  margin-top: calc(40 * var(--u));
+  max-width: calc(575 * var(--u));
+  font-size: max(calc(19 * var(--u)), 13px);
+  line-height: calc(36 * var(--u));
+  font-weight: 300;
+  color: #555;
+}
+
+.squiggle {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.model {
+  position: absolute;
+  z-index: 4;
+  left: calc(730 * var(--u));
+  bottom: 0;
+  width: calc(400 * var(--u));
+  height: calc(869.5 * var(--u));
+}
+
+.model img {
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+
+.features {
+  list-style: none;
+  position: absolute;
+  z-index: 3;
+  left: calc(1212 * var(--u));
+  top: calc(396 * var(--u));
+  display: flex;
+  gap: calc(56 * var(--u));
+}
+
+.features li {
+  display: flex;
+  flex-direction: column;
+  gap: calc(10 * var(--u));
+  font-size: max(calc(19 * var(--u)), 12px);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.num {
+  font-size: max(calc(14 * var(--u)), 10px);
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 1023px) {
+  /* the line is drawn for the desktop frame */
+  .squiggle {
+    display: none;
+  }
+
+  .section {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    padding-top: 64px;
+    overflow: hidden;
+  }
+
+  .copy {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+    padding: 0 24px;
+  }
+
+  .title {
+    margin-top: 16px;
+    font-size: clamp(34px, 9vw, 56px);
+  }
+
+  .body {
+    margin-top: 18px;
+    max-width: 520px;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .features {
+    position: relative;
+    order: 2;
+    left: auto;
+    top: auto;
+    padding: 28px 24px 0;
+    gap: 22px;
+    flex-wrap: wrap;
+  }
+
+  .features li {
+    font-size: 13px;
+    gap: 6px;
+  }
+
+  .model {
+    position: relative;
+    order: 3;
+    left: auto;
+    align-self: center;
+    width: 72%;
+    max-width: 420px;
+    height: auto;
+    aspect-ratio: 800 / 1739;
+    margin-top: 24px;
+  }
+}

@@ -1,0 +1,142 @@
+/* Figma: 302 × 64 pill, centred, 28px from the bottom of the hero frame. */
+.pill {
+  position: fixed;
+  left: 50%;
+  bottom: clamp(16px, 1.46vw, 28px);
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: clamp(210px, 15.7vw, 302px);
+  height: clamp(48px, 3.33vw, 64px);
+  padding: 0 clamp(6px, 0.5vw, 10px) 0 clamp(18px, 1.3vw, 26px);
+  border-radius: 999px;
+  color: var(--c-white);
+  background: linear-gradient(100deg, rgb(40 40 42 / 0.72), rgb(70 70 72 / 0.55) 55%, rgb(30 30 32 / 0.72));
+  border: 1px solid rgb(255 255 255 / 0.14);
+  box-shadow: 0 10px 40px rgb(0 0 0 / 0.35), inset 0 1px 0 rgb(255 255 255 / 0.12);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+.label {
+  font-size: clamp(15px, 1.05vw, 20px);
+  font-weight: 400;
+}
+
+.badge {
+  margin-left: auto;
+  margin-right: 10px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--c-yellow);
+  color: var(--c-ink);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 22px;
+}
+
+.knob {
+  display: grid;
+  place-items: center;
+  width: clamp(48px, 3.44vw, 66px);
+  height: clamp(32px, 2.08vw, 40px);
+  border-radius: 999px;
+  background: var(--c-white);
+}
+
+.bars,
+.barsOpen {
+  position: relative;
+  width: 16px;
+  height: 7px;
+}
+
+.bars::before,
+.bars::after,
+.barsOpen::before,
+.barsOpen::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2.5px;
+  border-radius: 2px;
+  background: var(--c-ink);
+  transition: transform 0.4s var(--ease-out), top 0.4s var(--ease-out);
+}
+
+.bars::before {
+  top: 0;
+}
+
+.bars::after {
+  top: 4.5px;
+}
+
+.barsOpen::before,
+.barsOpen::after {
+  top: 2.25px;
+}
+
+.barsOpen::before {
+  transform: rotate(45deg);
+}
+
+.barsOpen::after {
+  transform: rotate(-45deg);
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 clamp(24px, 7vw, 140px);
+  background: var(--c-ink);
+  color: var(--c-white);
+}
+
+.links {
+  list-style: none;
+  display: grid;
+  gap: clamp(2px, 0.4vw, 8px);
+}
+
+.links a,
+.links button {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 18px;
+  font-family: var(--font-display);
+  font-size: clamp(44px, 6.2vw, 112px);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  transition: color 0.3s;
+}
+
+.links a:hover,
+.links button:hover {
+  color: var(--c-yellow);
+}
+
+.index {
+  font-family: var(--font-body);
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  color: var(--c-muted-dark);
+}
+
+.tagline {
+  position: absolute;
+  right: clamp(24px, 7vw, 140px);
+  bottom: clamp(90px, 7vw, 130px);
+  font-size: 13px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--c-muted-dark);
+}

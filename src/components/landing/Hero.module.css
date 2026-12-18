@@ -1,0 +1,98 @@
+/* Figma frame: 1920 × 1022 */
+.hero {
+  position: relative;
+  height: calc(1022 * var(--u));
+  overflow: hidden;
+  background: var(--c-ink);
+  color: var(--c-white);
+}
+
+.bg,
+.bgInner {
+  position: absolute;
+  inset: 0;
+}
+
+.bgImage {
+  object-fit: cover;
+  object-position: 50% 100%;
+}
+
+.content {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.logo {
+  position: absolute;
+  left: calc(885 * var(--u));
+  top: calc(50 * var(--u));
+  width: calc(150 * var(--u));
+  height: calc(107.5 * var(--u));
+}
+
+.title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(176 * var(--u));
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: calc(106 * var(--u));
+  line-height: 0.93;
+  letter-spacing: 0.035em;
+  text-align: center;
+}
+
+.line {
+  display: block;
+  white-space: nowrap;
+}
+
+.char {
+  display: inline-block;
+}
+
+.space {
+  display: inline-block;
+  width: 0.28em;
+}
+
+.script {
+  position: absolute;
+  left: calc(810 * var(--u));
+  top: calc(235 * var(--u));
+  width: calc(305 * var(--u));
+  height: calc(90 * var(--u));
+}
+
+@media (max-width: 1023px) {
+  .hero {
+    height: 100svh;
+    min-height: 560px;
+  }
+
+  .bgImage {
+    object-position: 50% 100%;
+  }
+
+  .logo {
+    left: calc(50% - 50px);
+    top: 36px;
+    width: 100px;
+    height: 72px;
+  }
+
+  .title {
+    top: 128px;
+    font-size: min(19vw, 120px);
+  }
+
+  .script {
+    left: calc(50% - min(29vw, 180px));
+    top: calc(128px + min(19vw, 120px) * 0.48);
+    width: min(58vw, 360px);
+    height: calc(min(58vw, 360px) * 0.295);
+  }
+}
